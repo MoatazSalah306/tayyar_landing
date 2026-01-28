@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tayyar ERP System | نظام طيار لإدارة العمليات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1d3a1f;
+            --primary-light: #2a4d2c;
+            --primary-rgb: 29, 58, 31;
+            --bg-page: #ffffff;
+            --font-ar: 'Noto Kufi Arabic', sans-serif;
+            --font-en: 'Inter', sans-serif;
+            --grid-color: rgba(var(--primary-rgb), 0.15);
+        }
+
+        .dark {
+            --bg-page: #050805;
+            --grid-color: rgba(var(--primary-rgb), 0.4);
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background-color: var(--bg-page);
+            color: var(--primary);
+            scroll-behavior: smooth;
+            transition: background-color 0.5s ease;
+        }
+
+        .rtl {
+            direction: rtl;
+            text-align: right;
+            font-family: var(--font-ar);
+        }
+
+        .ltr {
+            direction: ltr;
+            text-align: left;
+            font-family: var(--font-en);
+        }
+
+        .syne {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .transition-all-custom {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(29, 58, 31, 0.05) 0%, #ffffff 100%);
+        }
+
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Order Lifecycle Path */
+        .step-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 2s ease-out forwards;
+        }
+
+        @keyframes drawPath {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .benefit-card {
+            background: #fff;
+            border: 1px solid rgba(29, 58, 31, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(29, 58, 31, 0.15);
+        }
+        /* ... Existing CSS ... */
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Enhanced Background Pattern (Grid) */
+        .bg-pattern {
+            background-color: var(--bg-page);
+            background-image: 
+                linear-gradient(var(--grid-color) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, var(--grid-color) 1.5px, transparent 1.5px);
+            background-size: 50px 50px;
+            background-attachment: fixed;
+        }
+
+        /* Premium Glows for Dark Mode */
+        .dark .bg-pattern::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% -10%, rgba(29, 58, 31, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-dark {
+            background: rgba(29, 30, 40, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Text Gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #1d3a1f 0%, #3a683e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Refined Card Hover */
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(29, 58, 31, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .benefit-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .benefit-card:hover {
+            border-color: rgba(29, 58, 31, 0.3);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -15px rgba(29, 58, 31, 0.15);
+        }
+
+        /* 3D Transform Utilities */
+        .perspective-1000 { perspective: 1000px; }
+        .rotate-y-6 { transform: rotateY(6deg); }
+        .rotate-y-0 { transform: rotateY(0deg); }
+        .translate-z-10 { transform: translateZ(10px); }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d3a1f',
+                        accent: '#2a4d2c',
+                        darkBg: '#050805',
+                        darkCard: '#0d120d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="rtl bg-pattern overflow-x-hidden transition-colors duration-500">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 w-full bg-white/80 backdrop-blur-xl z-50 border-b border-gray-100 dark:bg-darkBg/80 dark:border-white/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img src="nobg_logo.png" alt="Tayyar Logo" class="h-10 w-auto dark:brightness-0 dark:invert">
+               
+            </div>
+
+            <div class="hidden lg:flex gap-10 items-center font-bold text-sm tracking-wide">
+                <a href="#overview" class="hover:text-primary dark:text-gray-200 dark:hover:text-white transition-colors opacity-70 hover:opacity-100"
+                    data-i18n="nav.overview">نظرة عامة</a>
+                <a href="#features" class="hover:text-primary dark:text-gray-200 dark:hover:text-white transition-colors opacity-70 hover:opacity-100"
+                    data-i18n="nav.features">المميزات</a>
+                <a href="#panels" class="hover:text-primary dark:text-gray-200 dark:hover:text-white transition-colors opacity-70 hover:opacity-100"
+                    data-i18n="nav.panels">الأقسام</a>
+                <a href="#workflow" class="hover:text-primary dark:text-gray-200 dark:hover:text-white transition-colors opacity-70 hover:opacity-100"
+                    data-i18n="nav.workflow">دورة العمل</a>
+                <a href="https://forms.gle/your-form-id" target="_blank"
+                    class="bg-primary text-white px-8 py-3 rounded-full hover:shadow-lg hover:bg-accent transition-all-custom"
+                    data-i18n="nav.requestDemo">طلب تجربة</a>
+            </div>
+
+            <div class="hidden lg:flex gap-6 items-center font-bold text-sm tracking-wide">
+                <button id="themeToggle" class="p-2 rounded-xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:border-primary/20 transition-all dark:bg-white/5 dark:border-white/10 dark:text-white">
+                    <!-- Sun Icon (visible in dark mode) -->
+                    <svg id="sunIcon" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                    <!-- Moon Icon (visible in light mode) -->
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+                <div class="h-6 w-px bg-gray-200 dark:bg-white/10 mx-2"></div>
+                <button id="langToggle"
+                class="flex items-center gap-2 border border-gray-100 bg-gray-50/50 px-4 py-2 rounded-xl hover:bg-white hover:border-primary/20 transition-all">
+                <span id="langLabel" class="text-sm font-bold">English</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 overflow-hidden relative">
+        <div class="absolute inset-0 bg-pattern opacity-20 -z-20 pointer-events-none"></div>
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-emerald-100/40 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="animate-fade-in relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-white/5 border border-primary/10 dark:border-white/10 backdrop-blur-sm rounded-full text-xs font-bold mb-8 shadow-sm hover:shadow-md transition-all cursor-default text-primary dark:text-gray-300"
+                    data-i18n="hero.badge">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-primary tracking-wide">نظام متكامل لإدارة الطلبات</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.1] syne tracking-tight" data-i18n="hero.title">
+                    <span class="text-gradient">نظام طيار</span> <br/>
+                    <span class="text-gray-800 dark:text-white text-5xl md:text-7xl">ERP</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-xl leading-relaxed font-medium" data-i18n="hero.description">
+                    إدارة شاملة للطلبات والعمليات اللوجستية، مصممة بدقة لتحقيق الكفاءة والنمو المتسارع لشركتك.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="https://forms.gle/your-form-id" target="_blank"
+                        class="group relative overflow-hidden bg-primary text-white px-10 py-6 rounded-2xl text-lg font-bold hover:bg-primary-light transition-all shadow-xl shadow-primary/20 text-center">
+                        <span class="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -skew-x-12 origin-left"></span>
+                        <span class="relative" data-i18n="hero.ctaPrimary">طلب نسخة تجريبية</span>
+                    </a>
+                    <a href="#features"
+                        class="bg-white/50 dark:bg-white/5 backdrop-blur-sm border-2 border-primary/10 dark:border-white/10 text-primary dark:text-white px-10 py-6 rounded-2xl text-lg font-bold hover:bg-white dark:hover:bg-white/10 hover:border-primary/30 transition-all text-center shadow-lg shadow-gray-200/50 dark:shadow-none"
+                        data-i18n="hero.ctaSecondary">اكتشف المميزات</a>
+                </div>
+
+                <!-- Trusted By Small Section -->
+                <div class="mt-16 pt-8 border-t border-gray-200/60 dark:border-white/10">
+                    <p class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">يعتمد عليه قادة السوق</p>
+                    <div class="flex gap-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                        <!-- Simple grayscale circles as placeholders for logos -->
+                        <div class="h-8 w-8 rounded-full bg-gray-300"></div>
+                        <div class="h-8 w-8 rounded-full bg-gray-300"></div>
+                        <div class="h-8 w-8 rounded-full bg-gray-300"></div>
+                        <div class="h-8 w-8 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative animate-fade-in" style="animation-delay: 0.2s">
+                <!-- Mockup Composite -->
+                <div class="relative z-10 w-full animate-float perspective-1000">
+                    <!-- Glow behind image -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent blur-3xl transform scale-90"></div>
+                    
+                    <!-- Desktop Mockup -->
+                    <div class="relative bg-gray-900 rounded-3xl p-1.5 shadow-2xl border border-gray-700/50 ring-1 ring-white/10 overflow-hidden transform rotate-y-6 hover:rotate-y-0 transition-transform duration-700">
+                         <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/10 to-transparent pointer-events-none z-20"></div>
+                        <img src="tayyar_desktop.png"
+                            alt="System Desktop" class="rounded-2xl w-full relative z-10 block opacity-95">
+                    </div>
+                    
+                    <!-- Mobile Mockup Overlay -->
+                    <div class="absolute -bottom-32 -left-16 md:-left-32 w-72 md:w-[500px] bg-black rounded-[4rem] p-4 shadow-[0_40px_80px_rgba(0,0,0,0.7)] border-8 border-gray-800 z-30 transform translate-z-20 hover:scale-105 transition-transform duration-500">
+                        <div class="rounded-[3.2rem] overflow-hidden border border-gray-700 relative">
+                             <img src="driver_view.png" alt="System Mobile"
+                            class="w-full block">
+                            <!-- Reflection -->
+                            <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-tr from-white/20 via-transparent to-transparent opacity-40 pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="container mx-auto px-6">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/10 dark:via-primary/30 to-transparent"></div>
+    </div>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-32 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 max-w-3xl mx-auto">
+                <h2 class="text-4xl font-extrabold mb-6 syne dark:text-white" data-i18n="overview.title">ما هو نظام طيار؟</h2>
+                <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div
+                    class="reveal p-8 rounded-[2rem] bg-white dark:bg-darkCard shadow-lg shadow-gray-100 dark:shadow-none hover:shadow-xl border border-white/50 dark:border-white/5 hover:border-primary/20 transition-all text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 dark:bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary/80 transition-all transform group-hover:rotate-6 duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-white" data-i18n="overview.feat1Title">نظام ERP متكامل</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-i18n="overview.feat1Text">إدارة كاملة للطلبات
+                        والعمليات، من الاستلام حتى التسليم النهائي والتحصيل.</p>
+                </div>
+                <!-- ... Repeat for others or Keep existing structure with new styles ... -->
+                <div
+                    class="reveal p-8 rounded-[2rem] bg-white dark:bg-darkCard shadow-lg shadow-gray-100 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-xl border border-white/50 dark:border-primary/20 hover:border-primary/20 transition-all text-center group">
+                    <div
+                        class="w-20 h-20 bg-gray-50 dark:bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary transition-all transform group-hover:rotate-6 duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-white" data-i18n="overview.feat1Title">نظام ERP متكامل</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-i18n="overview.feat1Text">إدارة كاملة للطلبات
+                        والعمليات، من الاستلام حتى التسليم النهائي والتحصيل.</p>
+                </div>
+                <div
+                    class="reveal p-8 rounded-[2rem] bg-white dark:bg-darkCard shadow-lg shadow-gray-100 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-xl border border-white/50 dark:border-primary/20 hover:border-primary/20 transition-all text-center group" style="transition-delay: 0.1s">
+                    <div
+                        class="w-20 h-20 bg-gray-50 dark:bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary transition-all transform group-hover:-rotate-6 duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-white" data-i18n="overview.feat2Title">متعدد اللوحات</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-i18n="overview.feat2Text">لوحات تحكم مخصصة
+                        للمدراء، الطيارين، الكاشيرية، والمسؤولين لضمان سلاسة العمل.</p>
+                </div>
+                <div
+                     class="reveal p-8 rounded-[2rem] bg-white dark:bg-darkCard shadow-lg shadow-gray-100 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-xl border border-white/50 dark:border-primary/20 hover:border-primary/20 transition-all text-center group" style="transition-delay: 0.2s">
+                    <div
+                        class="w-20 h-20 bg-gray-50 dark:bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary transition-all transform group-hover:rotate-6 duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-white" data-i18n="overview.feat3Title">دعم ثنائي اللغة</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-i18n="overview.feat3Text">واجهة عربية
+                        وإنجليزية كاملة تدعم احتياجات فريقك المتنوعة بكل سهولة.</p>
+                </div>
+                <div
+                    class="reveal p-8 rounded-[2rem] bg-white dark:bg-darkCard shadow-lg shadow-gray-100 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-xl border border-white/50 dark:border-primary/20 hover:border-primary/20 transition-all text-center group" style="transition-delay: 0.3s">
+                    <div
+                        class="w-20 h-20 bg-gray-50 dark:bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary transition-all transform group-hover:-rotate-6 duration-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 dark:text-white" data-i18n="overview.feat4Title">الوضوح والنمو</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-i18n="overview.feat4Text">رؤية واضحة لكل
+                        العمليات لحظة بلحظة مع هيكلية تقبل النمو والتوسع السريع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="container mx-auto px-6">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/10 dark:via-primary/30 to-transparent"></div>
+    </div>
+
+    <!-- Core Capabilities -->
+    <section id="features" class="py-32 bg-transparent">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-extrabold mb-4 syne" data-i18n="features.title">الميزات الجوهرية</h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-medium" data-i18n="features.subtitle">حلول ذكية مصممة
+                    خصيصاً لمواجهة تحديات العمل اليومية.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Use updated card design -->
+                <div class="reveal benefit-card p-10 rounded-3xl dark:text-white dark:bg-darkCard/50 dark:border-primary/20">
+                    <div class="w-14 h-14 bg-primary/5 dark:bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary dark:text-green-400">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f1Title">إدارة مركزية للطلبات</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f1Desc">تحكم في جميع
+                        الطلبات من مكان واحد مع تتبع دقيق للحالات من الاستلام حتى التسليم.</p>
+                </div>
+                <!-- ... Other features follow same pattern ... -->
+                <div class="reveal benefit-card p-10 rounded-3xl" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-8 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f2Title">تتبع الورديات</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f2Desc">نظام متكامل لتسجيل
+                        الحضور والانصراف وإدارة ساعات العمل والورديات لمختلف الأدوار.</p>
+                </div>
+                <div class="reveal benefit-card p-10 rounded-3xl" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-8 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f3Title">المعاملات المالية</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f3Desc">إدارة دقيقة لجميع
+                        الحسابات، التحصيلات، والعهد المالية لكل موظف وطيار.</p>
+                </div>
+                <div class="reveal benefit-card p-10 rounded-3xl" style="transition-delay: 0s">
+                    <div class="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-8 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f4Title">طرق دفع متعددة</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f4Desc">دعم النقد،
+                        البطاقات، والمحافظ الإلكترونية مع تسوية فورية لكل عملية دفع.</p>
+                </div>
+                <div class="reveal benefit-card p-10 rounded-3xl" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-8 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f5Title">تحديثات فورية</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f5Desc">إشعارات وتنبيهات
+                        لحظية لحالة الطلبات، تأخير المواعيد، أو أي تغييرات طارئة.</p>
+                </div>
+                <div class="reveal benefit-card p-10 rounded-3xl" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center mb-8 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-i18n="features.f6Title">تحليلات دقيقة</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium" data-i18n="features.f6Desc">لوحات بيانات
+                        تفاعلية وتقارير مفصلة لقياس الأداء العام وتحسين العمليات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="container mx-auto px-6">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/10 dark:via-primary/30 to-transparent"></div>
+    </div>
+
+    <!-- Panels Section -->
+    <section id="panels" class="py-24 bg-transparent border-y border-gray-100 dark:border-primary/10">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20" data-i18n="panels.title">لوحات النظام المتخصصة</h2>
+
+            <div class="space-y-24">
+                <!-- Manager Panel -->
+                <div class="reveal flex flex-col md:flex-row items-center gap-16">
+                    <div class="md:w-1/2">
+                        <div class="inline-block px-4 py-1 bg-gray-100 dark:bg-white/10 rounded-lg text-sm font-bold mb-4 dark:text-gray-300"
+                            data-i18n="panels.manager.badge">التحكم الكامل</div>
+                        <h3 class="text-3xl font-bold mb-6 dark:text-white" data-i18n="panels.manager.title">لوحة المدير</h3>
+                        <ul class="space-y-4 text-gray-600 dark:text-gray-400">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.manager.item1">إدارة شاملة لجميع الطلبات</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.manager.item2">تنظيم الورديات وتعيين المهام</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.manager.item3">مراقبة المعاملات المالية والفواتير</span>
+                            </li>
+                        </ul>
+                    </div>
+                <div class="md:w-1/2 rounded-2xl overflow-hidden border border-gray-100 dark:border-primary/20 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                        <img src="manager_dashboard.png" alt="Manager Panel"
+                            class="w-full">
+                    </div>
+                </div>
+
+                <!-- Delivery Panel (MOBILE MOCKUP) -->
+                <div class="reveal flex flex-col md:flex-row-reverse items-center gap-16">
+                    <div class="md:w-1/2">
+                        <div class="inline-block px-4 py-1 bg-gray-100 rounded-lg text-sm font-bold mb-4"
+                            data-i18n="panels.delivery.badge">السرعة والدقة</div>
+                        <h3 class="text-3xl font-bold mb-6" data-i18n="panels.delivery.title">لوحة الطيار</h3>
+                        <ul class="space-y-4 text-gray-600">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.delivery.item1">عرض الطلبات المسندة لحظياً</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.delivery.item2">تحديث حالات التوصيل والتحصيل</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.delivery.item3">تتبع الحضور والعهد المالية الشخصية</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <!-- Thin Border Mobile Mockup for Delivery -->
+                        <div class="w-80 md:w-[500px] bg-gray-900 rounded-[3.5rem] p-5 shadow-2xl border-8 border-gray-800">
+                            <img src="driver_view.png"
+                                alt="Delivery Mobile View" class="rounded-[2.8rem] w-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cashier Panel -->
+                <div class="reveal flex flex-col md:flex-row items-center gap-16">
+                    <div class="md:w-1/2">
+                        <div class="inline-block px-4 py-1 bg-gray-100 rounded-lg text-sm font-bold mb-4"
+                            data-i18n="panels.cashier.badge">أمان مالي</div>
+                        <h3 class="text-3xl font-bold mb-6" data-i18n="panels.cashier.title">لوحة الكاشير</h3>
+                        <ul class="space-y-4 text-gray-600">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.cashier.item1">تسوية الطلبات وتدقيق الدفع</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.cashier.item2">إغلاق وتصفية ورديات الطيارين</span></li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.cashier.item3">التحقق من صحة المعاملات المالية</span>
+                            </li>
+                        </ul>
+                    </div>
+                <div class="md:w-1/2 rounded-2xl overflow-hidden border border-gray-100 dark:border-primary/20 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                        <img src="cashier_view.png" alt="Cashier Panel"
+                            class="w-full">
+                    </div>
+                </div>
+
+                <!-- Admin Panel -->
+                <div class="reveal flex flex-col md:flex-row-reverse items-center gap-16">
+                    <div class="md:w-1/2">
+                        <div class="inline-block px-4 py-1 bg-gray-100 rounded-lg text-sm font-bold mb-4"
+                            data-i18n="panels.admin.badge">إدارة عليا</div>
+                        <h3 class="text-3xl font-bold mb-6" data-i18n="panels.admin.title">لوحة المسؤول (Admin)</h3>
+                        <ul class="space-y-4 text-gray-600">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.admin.item1">تحليلات النظام العميقة وتصنيف الطلبات</span>
+                            </li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.admin.item2">إدارة مناطق التغطية وتدقيق الموظفين</span>
+                            </li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg> <span data-i18n="panels.admin.item3">مراقبة تطبيقات الأونلاين وتعديل
+                                    الإعدادات</span></li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 rounded-2xl overflow-hidden border border-gray-100 dark:border-primary/20 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                        <img src="admin_panel.png" alt="Admin Panel"
+                            class="w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="container mx-auto px-6">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/10 dark:via-primary/30 to-transparent"></div>
+    </div>
+
+    <!-- Order Lifecycle (Now with SVG path and circles) -->
+    <section id="workflow" class="py-32 bg-transparent overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-extrabold mb-8 syne dark:text-white" data-i18n="workflow.title">دورة حياة الطلب</h2>
+            <p class="text-gray-500 mb-20 max-w-xl mx-auto font-medium" data-i18n="workflow.subtitle">كيف ينساب العمل
+                داخل نظام طيار بكل سلاسة من البداية للنهاية.</p>
+
+            <div class="relative max-w-5xl mx-auto">
+                <!-- SVG Path -->
+                <svg class="absolute top-1/2 left-0 w-full h-1 hidden md:block" style="transform: translateY(-50%)">
+                    <line x1="10%" y1="50%" x2="90%" y2="50%" stroke="rgba(29, 58, 31, 0.1)" stroke-width="4"
+                        stroke-linecap="round" />
+                    <line class="step-path" x1="10%" y1="50%" x2="90%" y2="50%" stroke="#1d3a1f" stroke-width="4"
+                        stroke-linecap="round" />
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+                    <!-- Step 1 (Formerly 2) -->
+                    <div class="group" style="animation: fadeInUp 0.6s ease-out 0.2s backwards">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 font-extrabold text-2xl border-8 border-white shadow-xl transition-transform group-hover:scale-110">
+                            1</div>
+                        <h4 class="font-bold text-lg mb-2 dark:text-white" data-i18n="workflow.s2">فتح الوردية</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 px-4" data-i18n="workflow.s2Desc">بدء يوم عمل الموظف وتسجيل
+                            حضوره في النظام.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="group" style="animation: fadeInUp 0.6s ease-out 0.4s backwards">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 font-extrabold text-2xl border-8 border-white shadow-xl transition-transform group-hover:scale-110">
+                            2</div>
+                        <h4 class="font-bold text-lg mb-2" data-i18n="workflow.s3">إسناد الطلب</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="workflow.s3Desc">توزيع المهام والطلبات على
+                            الطيارين المتاحين.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="group" style="animation: fadeInUp 0.6s ease-out 0.6s backwards">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 font-extrabold text-2xl border-8 border-white shadow-xl transition-transform group-hover:scale-110">
+                            3</div>
+                        <h4 class="font-bold text-lg mb-2" data-i18n="workflow.s4">تحديث الحالة</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="workflow.s4Desc">متابعة لحظية لحالة التوصيل
+                            ومكان الطلب.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="group" style="animation: fadeInUp 0.6s ease-out 0.8s backwards">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 font-extrabold text-2xl border-8 border-white shadow-xl transition-transform group-hover:scale-110">
+                            4</div>
+                        <h4 class="font-bold text-lg mb-2" data-i18n="workflow.s5">تسوية الكاشير</h4>
+                        <p class="text-xs text-gray-500 px-4" data-i18n="workflow.s5Desc">تحصيل المبالغ المالية وإغلاق
+                            عهد الطيارين.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="group" style="animation: fadeInUp 0.6s ease-out 1s backwards">
+                        <div
+                            class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 font-extrabold text-2xl border-8 border-white shadow-xl transition-transform group-hover:scale-110">
+                            5</div>
+                        <h4 class="font-bold text-lg mb-2 dark:text-white" data-i18n="workflow.s6">تحديث التقارير</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 px-4" data-i18n="workflow.s6Desc">انعكاس النتائج فورياً في لوحات
+                            البيانات والتقارير.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Separator -->
+    <div class="container mx-auto px-6">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/10 dark:via-primary/30 to-transparent"></div>
+    </div>
+
+    <!-- Redesigned Why Choose Tayyar (Benefits) -->
+    <section class="py-32 bg-transparent">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="animate-fade-in">
+                    <h2 class="text-5xl font-extrabold mb-10 leading-tight syne dark:text-white" data-i18n="benefits.title">لماذا تختار
+                        طيار؟</h2>
+                    <div class="space-y-8">
+                        <div
+                            class="flex gap-6 p-6 bg-white dark:bg-darkCard rounded-3xl shadow-sm border border-gray-100 dark:border-white/5 hover:shadow-md transition-all">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-primary/10 dark:bg-primary/10 rounded-2xl flex items-center justify-center text-primary dark:text-green-400">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="benefits.b1Title">شفافية تشغيلية كاملة
+                                </h4>
+                                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed font-medium"
+                                    data-i18n="benefits.b1Desc">عرض مباشر لكل الطلبات والحالات المالية دون أي غموض، مما
+                                    يبني الثقة في فريق العمل.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex gap-6 p-6 bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-2" data-i18n="benefits.b2Title">تقليل الأخطاء البشرية
+                                </h4>
+                                <p class="text-gray-500 text-sm leading-relaxed font-medium"
+                                    data-i18n="benefits.b2Desc">أتمتة العمليات المالية وتدقيق الدفع يضمن دقة متناهية
+                                    ويحفظ حقوق المنشأة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-primary rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 text-white relative overflow-hidden group">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000">
+                    </div>
+                    <h2 class="text-3xl font-extrabold mb-10 syne" data-i18n="future.title">تطلعاتنا المستقبلية</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div
+                            class="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/20 transition-all">
+                            <h4 class="font-bold mb-2 flex items-center gap-3"><span
+                                    class="w-2 h-2 bg-white rounded-full"></span> <span data-i18n="future.f1">تطبيق
+                                    الموبايل</span></h4>
+                        </div>
+                        <!-- ... More future items ... -->
+                        <div
+                            class="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/20 transition-all">
+                            <h4 class="font-bold mb-2 flex items-center gap-3"><span
+                                    class="w-2 h-2 bg-white rounded-full"></span> <span data-i18n="future.f2">تتبع الـ
+                                    GPS</span></h4>
+                        </div>
+                        <div
+                            class="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/20 transition-all">
+                            <h4 class="font-bold mb-2 flex items-center gap-3"><span
+                                    class="w-2 h-2 bg-white rounded-full"></span> <span data-i18n="future.f3">إشعارات
+                                    العملاء</span></h4>
+                        </div>
+                        <div
+                            class="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 hover:bg-white/20 transition-all">
+                            <h4 class="font-bold mb-2 flex items-center gap-3"><span
+                                    class="w-2 h-2 bg-white rounded-full"></span> <span data-i18n="future.f4">تصدير
+                                    متقدم</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section (CTA to Google Forms) -->
+    <section id="demo" class="py-24 bg-primary text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.3) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.3) 1.5px, transparent 1.5px); background-size: 50px 50px;"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-5xl font-extrabold mb-8 syne" data-i18n="demo.title">ابدأ رحلتك مع طيار اليوم</h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto" data-i18n="demo.subtitle">انضم إلى مئات الشركات
+                التي تطور عملياتها باستخدام نظامنا المتكامل. احجز نسختك التجريبية الآن.</p>
+            <a href="https://forms.gle/your-form-id" target="_blank"
+                class="inline-block bg-white text-primary px-12 py-6 rounded-2xl text-xl font-extrabold hover:bg-gray-100 transition-all shadow-2xl hover:scale-105"
+                data-i18n="hero.ctaPrimary">طلب نسخة تجريبية</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 bg-[#030503] border-t border-primary/20 text-gray-300 relative overflow-hidden">
+         <!-- Backglow -->
+         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+         <div class="absolute -top-[500px] -left-[200px] w-[800px] h-[800px] bg-primary/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-4 mb-8">
+                        <img src="nobg_logo.png" alt="Tayyar Logo" class="h-10 w-auto brightness-0 invert">
+                        <span class="text-3xl font-black syne text-white tracking-wide" data-i18n="nav.title">TAYYAR</span>
+                    </div>
+                    <p class="text-gray-400 max-w-sm leading-relaxed font-medium" data-i18n="footer.desc">حلول ذكية
+                        لإدارة التوصيل والموظفين، لتمكين عملك من النمو المستمر والسيطرة الكاملة على العمليات.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-8 text-white text-xs uppercase tracking-[0.2em]"
+                        data-i18n="footer.linksTitle">روابط سريعة</h4>
+                    <ul class="space-y-4 font-bold text-sm">
+                        <li><a href="#overview" class="hover:text-white hover:translate-x-1 transition-all inline-block"
+                                data-i18n="nav.overview">نظرة عامة</a></li>
+                        <li><a href="#features" class="hover:text-white hover:translate-x-1 transition-all inline-block"
+                                data-i18n="nav.features">المميزات</a></li>
+                        <li><a href="#panels" class="hover:text-white hover:translate-x-1 transition-all inline-block"
+                                data-i18n="nav.panels">الأقسام</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-8 text-white text-xs uppercase tracking-[0.2em]"
+                        data-i18n="footer.langTitle">اللغة والمظهر</h4>
+                    <button id="langToggleFooter"
+                        class="group flex items-center gap-3 text-sm font-bold hover:text-white transition-all bg-white/5 py-3 px-5 rounded-xl border border-white/10 hover:border-white/30">
+                        <span id="langLabelFooter" class="group-hover:scale-110 transition-transform">English</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                    </button>
+                    <button id="themeToggleFooter"
+                        class="mt-4 flex items-center gap-3 text-sm font-bold hover:text-white transition-all bg-white/5 py-3 px-5 rounded-xl border border-white/10 hover:border-white/30 w-full justify-between">
+                        <span id="themeLabelFooter">Night Mode</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-500 text-xs font-bold font-mono" data-i18n="footer.copy">© 2026 TAYYAR ERP. ALL RIGHTS RESERVED.
+                </p>
+                <div class="flex gap-6">
+                     <!-- Socials with hover effects -->
+                     <a href="#" class="text-gray-400 hover:text-white transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: {
+                "nav.title": "طيار",
+                "nav.overview": "نظرة عامة",
+                "nav.features": "المميزات",
+                "nav.panels": "الأقسام",
+                "nav.workflow": "دورة العمل",
+                "nav.requestDemo": "طلب تجربة",
+                "hero.badge": "نظام متكامل لإدارة الطلبات",
+                "hero.title": "نظام طيار ERP",
+                "hero.description": "إدارة شاملة للطلبات والعمليات اللوجستية، مصمم لتحقيق الكفاءة والنمو لشركتك.",
+                "hero.ctaPrimary": "طلب نسخة تجريبية",
+                "hero.ctaSecondary": "اكتشف المميزات",
+                "overview.title": "ما هو نظام طيار؟",
+                "overview.feat1Title": "نظام ERP متكامل",
+                "overview.feat1Text": "إدارة كاملة للطلبات والعمليات، من الاستلام حتى التسليم النهائي والتحصيل.",
+                "overview.feat2Title": "متعدد اللوحات",
+                "overview.feat2Text": "لوحات تحكم مخصصة للمدراء، الطيارين، الكاشيرية، والمسؤولين لضمان سلاسة العمل.",
+                "overview.feat3Title": "دعم ثنائي اللغة",
+                "overview.feat3Text": "واجهة عربية وإنجليزية كاملة تدعم احتياجات فريقك المتنوعة بكل سهولة.",
+                "overview.feat4Title": "الوضوح والنمو",
+                "overview.feat4Text": "رؤية واضحة لكل العمليات لحظة بلحظة مع هيكلية تقبل النمو والتوسع السريع.",
+                "features.title": "الميزات الجوهرية",
+                "features.subtitle": "حلول ذكية مصممة خصيصاً لمواجهة تحديات العمل اليومية.",
+                "features.f1Title": "إدارة مركزية للطلبات",
+                "features.f1Desc": "تحكم في جميع الطلبات من مكان واحد مع تتبع دقيق للحالات من الاستلام حتى التسليم.",
+                "features.f2Title": "تتبع الورديات",
+                "features.f2Desc": "نظام متكامل لتسجيل الحضور والانصراف وإدارة ساعات العمل والورديات لمختلف الأدوار.",
+                "features.f3Title": "المعاملات المالية",
+                "features.f3Desc": "إدارة دقيقة لجميع الحسابات، التحصيلات، والعهد المالية لكل موظف وطيار.",
+                "features.f4Title": "طرق دفع متعددة",
+                "features.f4Desc": "دعم النقد، البطاقات، والمحافظ الإلكترونية مع تسوية فورية لكل عملية دفع.",
+                "features.f5Title": "تحديثات فورية",
+                "features.f5Desc": "إشعارات وتنبيهات لحظية لحالة الطلبات، تأخير المواعيد، أو أي تغييرات طارئة.",
+                "features.f6Title": "تحليلات دقيقة",
+                "features.f6Desc": "لوحات بيانات تفاعلية وتقارير مفصلة لقياس الأداء العام وتحسين العمليات.",
+                "panels.title": "لوحات النظام المتخصصة",
+                "panels.manager.badge": "التحكم الكامل",
+                "panels.manager.title": "لوحة المدير",
+                "panels.manager.item1": "إدارة شاملة لجميع الطلبات",
+                "panels.manager.item2": "تنظيم الورديات وتعيين المهام",
+                "panels.manager.item3": "مراقبة المعاملات المالية والفواتير",
+                "panels.delivery.badge": "السرعة والدقة",
+                "panels.delivery.title": "لوحة الطيار",
+                "panels.delivery.item1": "عرض الطلبات المسندة لحظياً",
+                "panels.delivery.item2": "تحديث حالات التوصيل والتحصيل",
+                "panels.delivery.item3": "تتبع الحضور والعهد المالية الشخصية",
+                "panels.cashier.badge": "أمان مالي",
+                "panels.cashier.title": "لوحة الكاشير",
+                "panels.cashier.item1": "تسوية الطلبات وتدقيق الدفع",
+                "panels.cashier.item2": "إغلاق وتصفية ورديات الطيارين",
+                "panels.cashier.item3": "التحقق من صحة المعاملات المالية",
+                "panels.admin.badge": "إدارة عليا",
+                "panels.admin.title": "لوحة المسؤول (Admin)",
+                "panels.admin.item1": "تحليلات النظام العميقة وتصنيف الطلبات",
+                "panels.admin.item2": "إدارة مناطق التغطية وتدقيق الموظفين",
+                "panels.admin.item3": "مراقبة تطبيقات الأونلاين وتعديل الإعدادات",
+                "workflow.title": "دورة حياة الطلب",
+                "workflow.subtitle": "كيف ينساب العمل داخل نظام طيار بكل سلاسة من البداية للنهاية.",
+                "workflow.s2": "فتح الوردية",
+                "workflow.s2Desc": "بدء يوم عمل الموظف وتسجيل حضوره في النظام.",
+                "workflow.s3": "إسناد الطلب",
+                "workflow.s3Desc": "توزيع المهام والطلبات على الطيارين المتاحين.",
+                "workflow.s4": "تحديث الحالة",
+                "workflow.s4Desc": "متابعة لحظية لحالة التوصيل ومكان الطلب.",
+                "workflow.s5": "تسوية الكاشير",
+                "workflow.s5Desc": "تحصيل المبالغ المالية وإغلاق عهد الطيارين.",
+                "workflow.s6": "تحديث التقارير",
+                "workflow.s6Desc": "انعكاس النتائج فورياً في لوحات البيانات والتقارير.",
+                "benefits.title": "لماذا تختار طيار؟",
+                "benefits.b1Title": "شفافية تشغيلية كاملة",
+                "benefits.b1Desc": "عرض مباشر لكل الطلبات والحالات المالية دون أي غموض، مما يبني الثقة في فريق العمل.",
+                "benefits.b2Title": "تقليل الأخطاء البشرية",
+                "benefits.b2Desc": "أتمتة العمليات المالية وتدقيق الدفع يضمن دقة متناهية ويحفظ حقوق المنشأة.",
+                "future.title": "تطلعاتنا المستقبلية",
+                "future.f1": "تطبيق الموبايل",
+                "future.f2": "تتبع الـ GPS",
+                "future.f3": "إشعارات العملاء",
+                "future.f4": "تصدير متقدم",
+                "demo.title": "ابدأ رحلتك مع طيار اليوم",
+                "demo.subtitle": "انضم إلى مئات الشركات التي تطور عملياتها باستخدام نظامنا المتكامل. احجز نسختك التجريبية الآن.",
+                "footer.desc": "حلول ذكية لإدارة التوصيل والموظفين، لتمكين عملك من النمو المستمر والسيطرة الكاملة على العمليات.",
+                "footer.linksTitle": "روابط سريعة",
+                "footer.langTitle": "اللغة",
+                "footer.copy": "© 2026 طيار ERP. جميع الحقوق محفوظة."
+            },
+            en: {
+                "nav.title": "TAYYAR",
+                "nav.overview": "Overview",
+                "nav.features": "Features",
+                "nav.panels": "Panels",
+                "nav.workflow": "Workflow",
+                "nav.requestDemo": "Request Demo",
+                "hero.badge": "Integrated Order Management",
+                "hero.title": "Tayyar ERP System",
+                "hero.description": "Complete management of orders and logistics operations, designed for your business efficiency and growth.",
+                "hero.ctaPrimary": "Request a Trial",
+                "hero.ctaSecondary": "Explore Features",
+                "overview.title": "What is Tayyar?",
+                "overview.feat1Title": "Integrated ERP",
+                "overview.feat1Text": "Full management of orders and operations, from receipt to final delivery and collection.",
+                "overview.feat2Title": "Multi-Panel",
+                "overview.feat2Text": "Custom dashboards for Managers, Pilots, Cashiers, and Admins to ensure workflow smoothness.",
+                "overview.feat3Title": "Bilingual Support",
+                "overview.feat3Text": "Full Arabic and English interface to support your diverse team's needs with ease.",
+                "overview.feat4Title": "Clarity & Growth",
+                "overview.feat4Text": "Real-time visibility of operations with a structure that scales with your business.",
+                "features.title": "Core Capabilities",
+                "features.subtitle": "Smart solutions designed to face daily business challenges.",
+                "features.f1Title": "Centralized Orders",
+                "features.f1Desc": "Control all orders from one place with accurate tracking from start to finish.",
+                "features.f2Title": "Shift Tracking",
+                "features.f2Desc": "Integrated system for logging attendance and managing work shifts across roles.",
+                "features.f3Title": "Financials",
+                "features.f3Desc": "Precise management of accounts, collections, and trusts for every staff member.",
+                "features.f4Title": "Multiple Payments",
+                "features.f4Desc": "Support for cash, cards, and wallets with instant settlement for every process.",
+                "features.f5Title": "Real-time Updates",
+                "features.f5Desc": "Instant alerts for order status, schedule delays, or any urgent change.",
+                "features.f6Title": "Accurate Analytics",
+                "features.f6Desc": "Interactive dashboards and detailed reports to measure and optimize performance.",
+                "panels.title": "Specialized Panels",
+                "panels.manager.badge": "Full Control",
+                "panels.manager.title": "Manager Panel",
+                "panels.manager.item1": "Comprehensive management of all orders",
+                "panels.manager.item2": "Shift organization and task assignment",
+                "panels.manager.item3": "Monitoring financial transactions and invoices",
+                "panels.delivery.badge": "Speed & Accuracy",
+                "panels.delivery.title": "Delivery Panel",
+                "panels.delivery.item1": "Real-time view of assigned orders",
+                "panels.delivery.item2": "Updating delivery and collection statuses",
+                "panels.delivery.item3": "Tracking attendance and personal financial trusts",
+                "panels.cashier.badge": "Financial Security",
+                "panels.cashier.title": "Cashier Panel",
+                "panels.cashier.item1": "Settling orders and payment auditing",
+                "panels.cashier.item2": "Closing and clearing delivery shifts",
+                "panels.cashier.item3": "Verifying financial transaction validity",
+                "panels.admin.badge": "Top Management",
+                "panels.admin.title": "Admin Panel",
+                "panels.admin.item1": "Deep system analytics and order classification",
+                "panels.admin.item2": "Managing delivery zones and member auditing",
+                "panels.admin.item3": "Monitoring online app analytics and settings",
+                "workflow.title": "Order Lifecycle",
+                "workflow.subtitle": "How work flows seamlessly within Tayyar system from start to finish.",
+                "workflow.s2": "Open Shift",
+                "workflow.s2Desc": "Start employee workday and log attendance in the system.",
+                "workflow.s3": "Assign Order",
+                "workflow.s3Desc": "Distribute tasks and orders to available delivery members.",
+                "workflow.s4": "Update Status",
+                "workflow.s4Desc": "Real-time tracking of delivery status and order location.",
+                "workflow.s5": "Settlement",
+                "workflow.s5Desc": "Collecting payments and closing delivery member trusts.",
+                "workflow.s6": "Update Reports",
+                "workflow.s6Desc": "Results reflected instantly in dashboards and reports.",
+                "benefits.title": "Why Choose Tayyar?",
+                "benefits.b1Title": "Full Transparency",
+                "benefits.b1Desc": "Live view of all orders and financial states, building trust within the team.",
+                "benefits.b2Title": "Reduced Errors",
+                "benefits.b2Desc": "Automating finance and payment audits ensures extreme accuracy and rights.",
+                "future.title": "Future Extensions",
+                "future.f1": "Mobile App",
+                "future.f2": "GPS Tracking",
+                "future.f3": "Customer Notifications",
+                "future.f4": "Advanced Exports",
+                "demo.title": "Start Your Journey Today",
+                "demo.subtitle": "Join hundreds of companies developing their operations with our system. Book your trial now.",
+                "footer.desc": "Smart solutions for delivery and staff management, empowering your business to grow with full control.",
+                "footer.linksTitle": "Quick Links",
+                "footer.langTitle": "Language",
+                "footer.copy": "© 2026 Tayyar ERP. All rights reserved."
+            }
+        };
+
+        let currentLang = 'ar';
+
+        const updateContent = (lang) => {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.body.className = lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.getElementById('langLabel').innerText = lang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('langLabelFooter').innerText = lang === 'ar' ? 'English' : 'العربية';
+            
+            // Update theme label in footer based on language
+            const isDark = document.documentElement.classList.contains('dark');
+            const themeLabel = document.getElementById('themeLabelFooter');
+            if (lang === 'ar') {
+                themeLabel.innerText = isDark ? 'الوضع المضيء' : 'الوضع الليلي';
+            } else {
+                themeLabel.innerText = isDark ? 'Light Mode' : 'Night Mode';
+            }
+
+            currentLang = lang;
+        };
+
+        const toggleHandler = () => {
+            const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+            updateContent(nextLang);
+        };
+
+        document.getElementById('langToggle').addEventListener('click', toggleHandler);
+        document.getElementById('langToggleFooter').addEventListener('click', toggleHandler);
+
+        // Theme Toggle Implementation
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleFooter = document.getElementById('themeToggleFooter');
+        const themeLabelFooter = document.getElementById('themeLabelFooter');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                themeLabelFooter.innerText = currentLang === 'ar' ? 'الوضع المضيء' : 'Light Mode';
+            } else {
+                document.documentElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                themeLabelFooter.innerText = currentLang === 'ar' ? 'الوضع الليلي' : 'Night Mode';
+            }
+            localStorage.setItem('theme', theme);
+        };
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+
+        const themeHandler = () => {
+            const currentTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(currentTheme);
+        };
+
+        themeToggle.addEventListener('click', themeHandler);
+        themeToggleFooter.addEventListener('click', themeHandler);
+
+        // Initialize Translation
+        updateContent('ar');
+
+        // Scroll Reveal Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
